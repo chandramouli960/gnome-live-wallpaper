@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="smart-video-wallpaper-reborn">
+  <schema id="org.gnome.shell.extensions.smart-video-wallpaper-reborn"
+          path="/org/gnome/shell/extensions/smart-video-wallpaper-reborn/">
+
+    <key name="video-urls" type="as">
+      <default>[]</default>
+      <summary>List of video files to play</summary>
+    </key>
+
+    <key name="fill-mode" type="i">
+      <default>2</default>
+      <range min="0" max="2"/>
+      <summary>0 = stretch, 1 = fit, 2 = crop</summary>
+    </key>
+
+    <key name="background-color" type="s">
+      <default>'#000000'</default>
+      <summary>Color painted behind the video</summary>
+    </key>
+
+    <key name="audio-output-device" type="s">
+      <default>'auto'</default>
+      <summary>mpv audio device name</summary>
+    </key>
+
+    <key name="hardware-decoding" type="s">
+      <default>'auto-safe'</default>
+      <summary>Value passed to mpv --hwdec</summary>
+    </key>
+
+    <key name="mpv-extra-args" type="s">
+      <default>''</default>
+      <summary>Extra command line arguments appended to mpv</summary>
+    </key>
+
+    <key name="pause-mode" type="i">
+      <default>0</default>
+      <range min="0" max="3"/>
+      <summary>0 = maximized/fullscreen window, 1 = active window, 2 = any window, 3 = never</summary>
+    </key>
+
+    <key name="blur-mode" type="i">
+      <default>5</default>
+      <range min="0" max="5"/>
+      <summary>0 = maximized/fullscreen, 1 = active window, 2 = any window, 3 = video paused, 4 = always, 5 = never</summary>
+    </key>
+
+    <key name="mute-mode" type="i">
+      <default>5</default>
+      <range min="0" max="5"/>
+      <summary>0 = maximized/fullscreen, 1 = active window, 2 = any window, 4 = never, 5 = always</summary>
+    </key>
+
+    <key name="alternative-playback-rate-mode" type="i">
+      <default>3</default>
+      <range min="0" max="3"/>
+      <summary>0 = maximized/fullscreen, 1 = active window, 2 = any window, 3 = never</summary>
+    </key>
+
+    <key name="pause-delay" type="i">
+      <default>2000</default>
+      <range min="0" max="30000"/>
+      <summary>How long a pause condition must hold before the video is paused, in milliseconds</summary>
+    </key>
+
+    <key name="blur-radius" type="i">
+      <default>32</default>
+      <range min="0" max="200"/>
+      <summary>Blur sigma applied to the wallpaper</summary>
+    </key>
+
+    <key name="blur-animation-duration" type="i">
+      <default>300</default>
+      <range min="0" max="5000"/>
+      <summary>Blur transition duration in milliseconds</summary>
+    </key>
+
+    <key name="playback-rate" type="d">
+      <default>1.0</default>
+      <range min="0.1" max="4.0"/>
+      <summary>Normal playback speed</summary>
+    </key>
+
+    <key name="alternative-playback-rate" type="d">
+      <default>0.5</default>
+      <range min="0.1" max="4.0"/>
+      <summary>Alternative playback speed</summary>
+    </key>
+
+    <key name="volume" type="d">
+      <default>1.0</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Audio volume, 0.0 to 1.0</summary>
+    </key>
+
+    <key name="random-mode" type="b">
+      <default>false</default>
+      <summary>Play the videos in random order</summary>
+    </key>
+
+    <key name="change-wallpaper-mode" type="i">
+      <default>1</default>
+      <range min="0" max="2"/>
+      <summary>0 = never (loop one video), 1 = slideshow (next video when current ends), 2 = on a timer</summary>
+    </key>
+
+    <key name="change-wallpaper-timer-seconds" type="i">
+      <default>0</default>
+      <range min="0" max="59"/>
+    </key>
+
+    <key name="change-wallpaper-timer-minutes" type="i">
+      <default>10</default>
+      <range min="0" max="59"/>
+    </key>
+
+    <key name="change-wallpaper-timer-hours" type="i">
+      <default>0</default>
+      <range min="0" max="99"/>
+    </key>
+
+    <key name="resume-last-video" type="b">
+      <default>true</default>
+      <summary>Resume the last played video on startup</summary>
+    </key>
+
+    <key name="last-video" type="s">
+      <default>''</default>
+    </key>
+
+    <key name="last-video-position" type="i">
+      <default>0</default>
+    </key>
+
+    <key name="check-windows-active-screen" type="b">
+      <default>true</default>
+      <summary>Evaluate windows per monitor instead of across all monitors</summary>
+    </key>
+
+    <key name="battery-pauses-video" type="b">
+      <default>true</default>
+      <summary>Pause playback on low battery</summary>
+    </key>
+
+    <key name="battery-disables-blur" type="b">
+      <default>false</default>
+      <summary>Disable blur on low battery</summary>
+    </key>
+
+    <key name="pause-battery-level" type="i">
+      <default>10</default>
+      <range min="0" max="100"/>
+      <summary>Battery percentage considered low</summary>
+    </key>
+
+    <key name="screen-off-pauses-video" type="b">
+      <default>true</default>
+      <summary>Pause playback while the monitors are powered off</summary>
+    </key>
+
+    <key name="lock-pauses-video" type="b">
+      <default>true</default>
+      <summary>Pause playback while the session is locked</summary>
+    </key>
+
+    <key name="overview-pauses-video" type="b">
+      <default>false</default>
+      <summary>Pause playback while the Activities overview is open</summary>
+    </key>
+
+    <key name="overview-shows-blur" type="b">
+      <default>false</default>
+      <summary>Blur the wallpaper while the Activities overview is open</summary>
+    </key>
+
+    <key name="primary-monitor-only" type="b">
+      <default>false</default>
+      <summary>Only draw the video wallpaper on the primary monitor</summary>
+    </key>
+
+    <key name="debug-enabled" type="b">
+      <default>false</default>
+      <summary>Print debug messages to the journal</summary>
+    </key>
+
+  </schema>
+</schemalist>
