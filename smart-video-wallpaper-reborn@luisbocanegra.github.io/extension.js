@@ -67,6 +67,8 @@ export default class SmartVideoWallpaperExtension extends Extension {
         this._slideshowTimerId = 0;
         this._positionSaveId = 0;
         this._rebuildId = 0;
+        this._restartId = 0;
+        this._adoptIdleId = 0;
         this._skipExtraArgs = false;
         this._instanceId = `${Date.now()}`.slice(-8);
 
@@ -110,7 +112,7 @@ export default class SmartVideoWallpaperExtension extends Extension {
         this._settingsSignals = [];
 
         for (const id of [this._updateId, this._slideshowTimerId, this._positionSaveId,
-            this._rebuildId]) {
+            this._rebuildId, this._restartId, this._adoptIdleId]) {
             if (id)
                 GLib.source_remove(id);
         }
@@ -118,6 +120,8 @@ export default class SmartVideoWallpaperExtension extends Extension {
         this._slideshowTimerId = 0;
         this._positionSaveId = 0;
         this._rebuildId = 0;
+        this._restartId = 0;
+        this._adoptIdleId = 0;
 
         this._destroySurfaces();
 
@@ -326,7 +330,11 @@ export default class SmartVideoWallpaperExtension extends Extension {
         this._log.warn(`mpv for monitor ${surface.monitorIndex} died, restarting in 2s`);
         if (skipExtraArgs)
             this._skipExtraArgs = true;
-        GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
+
+        if (this._restartId)
+            GLib.source_remove(this._restartId);
+        this._restartId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
+            this._restartId = 0;
             if (this._settings)
                 this._rebuild();
             return GLib.SOURCE_REMOVE;
@@ -376,7 +384,8 @@ export default class SmartVideoWallpaperExtension extends Extension {
 
         /* The actor may not exist on the very first emission. */
         if (!window.get_compositor_private()) {
-            GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._adoptIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                this._adoptIdleId = 0;
                 if (this._settings && !surface.hasWindow) {
                     surface.adopt(window);
                     surface.applyMpvSettings();
