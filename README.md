@@ -76,8 +76,18 @@ shell on every restack, overview and workspace switch.
 ## Install
 
 ```sh
+sudo apt install mpv git          # or dnf / pacman - mpv is required
+git clone https://github.com/chandramouli960/gnome-live-wallpaper.git
+cd gnome-live-wallpaper
 ./install.sh
 ```
+
+No git? Download the ZIP from the green **Code** button on GitHub, unpack it,
+`cd` into the folder and run `bash install.sh`.
+
+The script copies the extension into
+`~/.local/share/gnome-shell/extensions/`, compiles its settings schema, and
+touches nothing else - it refuses to run as root and never needs sudo itself.
 
 Then **log out and back in** (Wayland cannot load a new extension into a running
 shell; on X11 `Alt+F2`, `r`, `Enter` is enough), and:
