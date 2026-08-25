@@ -1,0 +1,9 @@
+{
+    "uuid": "gnome-live-wallpaper@chandramouli960.github.io",
+    "name": "Live Video Wallpaper",
+    "description": "Play videos as your desktop wallpaper. Playback pauses, blurs, mutes or slows down depending on windows, the overview, the session lock, monitor power state and the battery, so an idle desktop costs nothing.\n\nRequires mpv, which does the decoding.\n\nThe feature set and settings follow the KDE Plasma plugin 'Smart Video Wallpaper Reborn' by Luis Bocanegra; no code is shared with it.",
+    "shell-version": ["50"],
+    "settings-schema": "org.gnome.shell.extensions.smart-video-wallpaper-reborn",
+    "session-modes": ["user", "unlock-dialog"],
+    "url": "https://github.com/chandramouli960/gnome-live-wallpaper"
+}

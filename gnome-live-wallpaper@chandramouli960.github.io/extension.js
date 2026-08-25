@@ -95,6 +95,13 @@ export default class SmartVideoWallpaperExtension extends Extension {
         this._rebuild();
     }
 
+    /* The extension keeps running in the `unlock-dialog` session mode. It has to:
+     * the player is an external process, and being disabled on every lock would
+     * kill it and restart the video from scratch on each unlock. Instead the
+     * lock is treated as one more pause condition (see `lock-pauses-video`).
+     * No keyboard or input handling exists here - the only signals connected are
+     * window, workspace, overview, monitor and battery state - so nothing can
+     * observe input while the screen is locked. */
     disable() {
         this._saveLastPosition();
 

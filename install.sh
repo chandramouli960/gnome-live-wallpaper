@@ -2,7 +2,7 @@
 
 set -e
 
-UUID="smart-video-wallpaper-reborn@luisbocanegra.github.io"
+UUID="gnome-live-wallpaper@chandramouli960.github.io"
 SRC_DIR="$(cd "$(dirname "$0")" && pwd)/$UUID"
 DEST_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
 

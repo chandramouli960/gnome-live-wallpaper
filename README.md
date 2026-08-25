@@ -70,7 +70,7 @@ shell on every restack, overview and workspace switch.
 
 ## Requirements
 
-- GNOME Shell 45 – 50 (Wayland or X11)
+- GNOME Shell 50 (Wayland or X11) - only 50 has been tested
 - `mpv`  (`sudo apt install mpv` / `dnf install mpv` / `pacman -S mpv`)
 
 ## Install
@@ -93,8 +93,8 @@ Then **log out and back in** (Wayland cannot load a new extension into a running
 shell; on X11 `Alt+F2`, `r`, `Enter` is enough), and:
 
 ```sh
-gnome-extensions enable smart-video-wallpaper-reborn@luisbocanegra.github.io
-gnome-extensions prefs  smart-video-wallpaper-reborn@luisbocanegra.github.io
+gnome-extensions enable gnome-live-wallpaper@chandramouli960.github.io
+gnome-extensions prefs  gnome-live-wallpaper@chandramouli960.github.io
 ```
 
 Add at least one video (or a folder of videos) in the preferences window;
@@ -157,7 +157,7 @@ them, so a bad value cannot leave you with no wallpaper.
 
 ```
 install.sh
-smart-video-wallpaper-reborn@luisbocanegra.github.io/
+gnome-live-wallpaper@chandramouli960.github.io/
   extension.js            window/battery/lock conditions, state machine
   prefs.js                libadwaita preferences window
   lib/mpvPlayer.js        mpv process + JSON IPC client
@@ -253,6 +253,15 @@ Notes:
 ## Uninstall
 
 ```sh
-gnome-extensions disable smart-video-wallpaper-reborn@luisbocanegra.github.io
-rm -rf ~/.local/share/gnome-shell/extensions/smart-video-wallpaper-reborn@luisbocanegra.github.io
+gnome-extensions disable gnome-live-wallpaper@chandramouli960.github.io
+rm -rf ~/.local/share/gnome-shell/extensions/gnome-live-wallpaper@chandramouli960.github.io
 ```
+
+Settings live in GSettings and survive a reinstall. To clear them too:
+
+```sh
+dconf reset -f /org/gnome/shell/extensions/smart-video-wallpaper-reborn/
+```
+
+Packaging for extensions.gnome.org is described in
+[PACKAGING.md](PACKAGING.md).
